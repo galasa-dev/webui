@@ -86,7 +86,6 @@ export const fetchTestRunsByRunName = async ({
       undefined,
       undefined, // detail
       undefined,
-      'true', // includeCursor
       undefined
     );
 
@@ -159,7 +158,6 @@ export const fetchAllTestRunsByPaging = async ({
         submissionId,
         undefined, // detail
         tags,
-        'true', // includeCursor
         currentCursor
       );
 

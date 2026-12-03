@@ -90,7 +90,6 @@ describe('fetchAllTestRunsByPaging Function', () => {
       undefined,
       undefined,
       undefined,
-      'true',
       undefined
     );
   });
