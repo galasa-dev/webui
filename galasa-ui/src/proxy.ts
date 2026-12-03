@@ -30,7 +30,7 @@ const authenticateWithDevToken = async (devToken: string) => {
     authProperties.refreshToken = refreshToken;
     authProperties.clientId = clientId;
 
-    const { jwt } = await authApiClient.postAuthenticate(authProperties, CLIENT_API_VERSION);
+    const { jwt } = await authApiClient.createToken(authProperties, CLIENT_API_VERSION);
     if (jwt && !isTokenExpired(jwt)) {
       response.headers.set('Set-Cookie', `${AuthCookies.ID_TOKEN}=${jwt}`);
     }

@@ -409,7 +409,7 @@ describe('Middleware', () => {
     };
 
     const mockIdToken = 'mynewjwt';
-    const postAuthenticateSpy = jest.spyOn(authApiClient, 'postAuthenticate').mockReturnValue(
+    const createTokenSpy = jest.spyOn(authApiClient, 'createToken').mockReturnValue(
       Promise.resolve({
         jwt: mockIdToken,
         refreshToken: 'myrefreshtoken',
@@ -421,11 +421,11 @@ describe('Middleware', () => {
 
     // Then...
     expect(redirectSpy).toHaveBeenCalledTimes(0);
-    expect(postAuthenticateSpy).toHaveBeenCalledTimes(1);
+    expect(createTokenSpy).toHaveBeenCalledTimes(1);
     expect(response.status).toEqual(200);
     expect(response.headers.get('Set-Cookie')).toEqual(`id_token=${mockIdToken}`);
 
-    postAuthenticateSpy.mockReset();
+    createTokenSpy.mockReset();
   });
 
   it('should issue a rewrite to the error page when the provided dev token is invalid', async () => {
@@ -460,15 +460,15 @@ describe('Middleware', () => {
       NODE_ENV: 'development',
     };
 
-    const postAuthenticateSpy = jest.spyOn(authApiClient, 'postAuthenticate');
+    const createTokenSpy = jest.spyOn(authApiClient, 'createToken');
 
     // When...
     const response = await proxy(req);
 
     // Then...
-    expect(postAuthenticateSpy).not.toHaveBeenCalled();
+    expect(createTokenSpy).not.toHaveBeenCalled();
     expect(response.status).toEqual(200);
 
-    postAuthenticateSpy.mockReset();
+    createTokenSpy.mockReset();
   });
 });
